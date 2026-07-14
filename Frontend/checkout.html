@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete your purchase. Choose your payment method and place your order.">
+    <title>Checkout — ShopVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══ Navigation Bar ═══ -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🛒</span>
+                ShopVerse
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-cart-btn">🛒<span class="cart-badge">0</span></a>
+                <div class="nav-auth-actions">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                </div>
+            </div>
+            <button class="nav-mobile-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+        </div>
+    </nav>
+
+    <!-- ═══ Checkout Page ═══ -->
+    <main class="checkout-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>🔐 Checkout</h1>
+                <p>Complete your purchase securely</p>
+            </div>
+
+            <div class="checkout-grid">
+                <!-- Left: Delivery & Payment -->
+                <div>
+                    <!-- Delivery Address -->
+                    <div class="checkout-section">
+                        <h3>📍 Delivery Address</h3>
+                        <div class="form-group">
+                            <label for="delivery-name">Full Name</label>
+                            <input type="text" id="delivery-name" placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery-phone">Phone Number</label>
+                            <input type="tel" id="delivery-phone" placeholder="Phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery-address">Address</label>
+                            <textarea id="delivery-address" placeholder="Enter your delivery address" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="checkout-section">
+                        <h3>💳 Payment Method</h3>
+                        <div class="payment-methods">
+                            <label class="payment-method" onclick="this.querySelector('input').checked=true; CheckoutPage.selectedPayment='UPI'">
+                                <input type="radio" name="payment" value="UPI">
+                                <span class="payment-method-label">📱 UPI</span>
+                            </label>
+                            <label class="payment-method" onclick="this.querySelector('input').checked=true; CheckoutPage.selectedPayment='Credit Card'">
+                                <input type="radio" name="payment" value="Credit Card">
+                                <span class="payment-method-label">💳 Credit Card</span>
+                            </label>
+                            <label class="payment-method" onclick="this.querySelector('input').checked=true; CheckoutPage.selectedPayment='Debit Card'">
+                                <input type="radio" name="payment" value="Debit Card">
+                                <span class="payment-method-label">💳 Debit Card</span>
+                            </label>
+                            <label class="payment-method" onclick="this.querySelector('input').checked=true; CheckoutPage.selectedPayment='Net Banking'">
+                                <input type="radio" name="payment" value="Net Banking">
+                                <span class="payment-method-label">🏦 Net Banking</span>
+                            </label>
+                            <label class="payment-method" onclick="this.querySelector('input').checked=true; CheckoutPage.selectedPayment='Cash on Delivery'" style="grid-column: span 2;">
+                                <input type="radio" name="payment" value="Cash on Delivery">
+                                <span class="payment-method-label">💵 Cash on Delivery</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Order Summary -->
+                <div>
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        <div id="order-summary-items">
+                            <div class="loading-spinner"><div class="spinner"></div></div>
+                        </div>
+                        <button class="btn btn-success btn-lg" style="width: 100%; margin-top: var(--space-lg);" onclick="CheckoutPage.placeOrder()">
+                            ✅ Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>© 2026 ShopVerse. All rights reserved.</span>
+                <span>Built with ❤️ for great shopping</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            CheckoutPage.init();
+        });
+    </script>
+</body>
+</html>

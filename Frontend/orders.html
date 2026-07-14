@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your orders and view order history with delivery status updates.">
+    <title>My Orders — ShopVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══ Navigation Bar ═══ -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🛒</span>
+                ShopVerse
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html" class="active">Orders</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-cart-btn">🛒<span class="cart-badge">0</span></a>
+                <div class="nav-auth-actions">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                </div>
+            </div>
+            <button class="nav-mobile-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+        </div>
+    </nav>
+
+    <!-- ═══ Orders Page ═══ -->
+    <main class="orders-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>📦 My Orders</h1>
+                <p>Track your orders and delivery status</p>
+            </div>
+
+            <div class="orders-list" id="orders-list">
+                <div class="loading-spinner"><div class="spinner"></div></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>© 2026 ShopVerse. All rights reserved.</span>
+                <span>Built with ❤️ for great shopping</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            OrdersPage.init();
+        });
+    </script>
+</body>
+</html>

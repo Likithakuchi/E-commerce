@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShopVerse - Your premium online shopping destination. Browse electronics, fashion, home & kitchen, books, sports and more.">
+    <title>ShopVerse — Premium Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══ Navigation Bar ═══ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🛒</span>
+                ShopVerse
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="nav-search">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search products..." id="home-search" onkeydown="if(event.key==='Enter')window.location.href='products.html?search='+this.value">
+                </div>
+                <a href="cart.html" class="nav-cart-btn">
+                    🛒
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+                <div class="nav-auth-actions">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                </div>
+            </div>
+
+            <button class="nav-mobile-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+        </div>
+    </nav>
+
+    <!-- ═══ Hero Section ═══ -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        New Arrivals Available
+                    </div>
+                    <h1>
+                        Discover the<br>
+                        <span class="gradient-text">Future of Shopping</span>
+                    </h1>
+                    <p>
+                        Explore a curated collection of premium products from top brands. 
+                        From cutting-edge electronics to trendy fashion — find everything you love in one place.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="products.html" class="btn btn-primary btn-lg">Browse Products →</a>
+                        <a href="register.html" class="btn btn-secondary btn-lg">Create Account</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Products</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Brands</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-number">10K+</div>
+                            <div class="stat-label">Happy Customers</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="hero_banner.png" alt="Premium Tech Devices Banner">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Featured Products ═══ -->
+    <section class="section" id="featured">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p>Handpicked selections just for you</p>
+            </div>
+            <div class="products-grid" id="featured-products">
+                <div class="loading-spinner"><div class="spinner"></div></div>
+            </div>
+            <div style="text-align: center; margin-top: var(--space-2xl);">
+                <a href="products.html" class="btn btn-outline btn-lg">View All Products →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Categories Section ═══ -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Shop by Category</h2>
+                <p>Find exactly what you're looking for</p>
+            </div>
+            <div class="categories-grid" id="categories-grid">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Why Shop With Us ═══ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Shop With Us?</h2>
+                <p>We deliver more than just products</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">🚀</div>
+                    <div class="category-name">Fast Delivery</div>
+                    <div class="category-desc">Get your orders delivered within 2-5 business days</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔒</div>
+                    <div class="category-name">Secure Payments</div>
+                    <div class="category-desc">Multiple secure payment options including UPI, cards & more</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💎</div>
+                    <div class="category-name">Premium Quality</div>
+                    <div class="category-desc">Only genuine products from authorized brands</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎧</div>
+                    <div class="category-name">24/7 Support</div>
+                    <div class="category-desc">Our support team is always here to help you</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <span class="logo-icon">🛒</span>
+                        ShopVerse
+                    </a>
+                    <p>Your one-stop destination for premium online shopping. Discover the best products at amazing prices.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="orders.html">Orders</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#">support@shopverse.com</a></li>
+                        <li><a href="#">+91 98765 43210</a></li>
+                        <li><a href="#">Hyderabad, India</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 ShopVerse. All rights reserved.</span>
+                <span>Built with ❤️ for great shopping</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            HomePage.init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Customer dashboard and admin panel for managing the e-commerce store.">
+    <title>Dashboard — ShopVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══ Navigation Bar ═══ -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🛒</span>
+                ShopVerse
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-cart-btn">🛒<span class="cart-badge">0</span></a>
+                <div class="nav-auth-actions">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                </div>
+            </div>
+            <button class="nav-mobile-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+        </div>
+    </nav>
+
+    <!-- ═══ Dashboard Page ═══ -->
+    <main class="dashboard-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>📊 Dashboard</h1>
+                <p>Manage your account and store</p>
+            </div>
+
+            <!-- Role Toggle -->
+            <div class="role-toggle">
+                <button class="active" data-role="customer" onclick="DashboardPage.setRole('customer')">👤 Customer</button>
+                <button data-role="admin" onclick="DashboardPage.setRole('admin')">⚙️ Admin</button>
+            </div>
+
+            <!-- ═══ Customer Dashboard ═══ -->
+            <div id="customer-dashboard">
+                <h2 style="font-size: var(--font-2xl); margin-bottom: var(--space-lg);">My Overview</h2>
+                <div class="dashboard-stats" id="customer-stats">
+                    <!-- Loaded dynamically -->
+                    <div class="stat-card skeleton" style="height: 120px;"></div>
+                    <div class="stat-card skeleton" style="height: 120px;"></div>
+                    <div class="stat-card skeleton" style="height: 120px;"></div>
+                </div>
+
+                <div style="margin-top: var(--space-2xl);">
+                    <h3 style="margin-bottom: var(--space-lg);">Quick Actions</h3>
+                    <div class="categories-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                        <a href="products.html" class="category-card" style="text-decoration: none;">
+                            <div class="category-icon">🛍️</div>
+                            <div class="category-name">Browse Products</div>
+                            <div class="category-desc">Explore our catalog</div>
+                        </a>
+                        <a href="cart.html" class="category-card" style="text-decoration: none;">
+                            <div class="category-icon">🛒</div>
+                            <div class="category-name">My Cart</div>
+                            <div class="category-desc">View cart items</div>
+                        </a>
+                        <a href="orders.html" class="category-card" style="text-decoration: none;">
+                            <div class="category-icon">📦</div>
+                            <div class="category-name">My Orders</div>
+                            <div class="category-desc">Track deliveries</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Admin Dashboard ═══ -->
+            <div id="admin-dashboard" style="display: none;">
+                <h2 style="font-size: var(--font-2xl); margin-bottom: var(--space-lg);">Store Overview</h2>
+                <div class="dashboard-stats" id="admin-stats">
+                    <div class="stat-card skeleton" style="height: 120px;"></div>
+                    <div class="stat-card skeleton" style="height: 120px;"></div>
+                    <div class="stat-card skeleton" style="height: 120px;"></div>
+                    <div class="stat-card skeleton" style="height: 120px;"></div>
+                </div>
+
+                <!-- Admin Tabs -->
+                <div class="dashboard-tabs" style="margin-top: var(--space-2xl);">
+                    <button class="dashboard-tab active" data-tab="customers" onclick="DashboardPage.switchTab('customers')">👥 Customers</button>
+                    <button class="dashboard-tab" data-tab="categories" onclick="DashboardPage.switchTab('categories')">📂 Categories</button>
+                    <button class="dashboard-tab" data-tab="products" onclick="DashboardPage.switchTab('products')">🛍️ Products</button>
+                    <button class="dashboard-tab" data-tab="cart" onclick="DashboardPage.switchTab('cart')">🛒 Cart</button>
+                    <button class="dashboard-tab" data-tab="orders" onclick="DashboardPage.switchTab('orders')">📦 Orders</button>
+                </div>
+
+                <!-- Table Content Area -->
+                <div id="admin-table-content">
+                    <div class="loading-spinner"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>© 2026 ShopVerse. All rights reserved.</span>
+                <span>Built with ❤️ for great shopping</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            DashboardPage.init();
+        });
+    </script>
+</body>
+</html>
